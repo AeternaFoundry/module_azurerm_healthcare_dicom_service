@@ -51,6 +51,22 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.healthcare_dicom_services : (
+        can(regex("^[0-9a-zA-Z][-0-9a-zA-Z]{1,22}[0-9a-zA-Z]$", v.name))
+      )
+    ])
+    error_message = "The service name must start with a letter or number.  The account name can contain letters, numbers, and dashes. The final character must be a letter or a number. The service name length must be from 3 to 24 characters."
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.healthcare_dicom_services : (
+        v.identity == null || (contains(["UserAssigned", "SystemAssigned", "SystemAssigned, UserAssigned"], v.identity.type))
+      )
+    ])
+    error_message = "must be one of: UserAssigned, SystemAssigned, SystemAssigned, UserAssigned"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.healthcare_dicom_services : (
         v.cors == null || (v.cors.allowed_origins == null || (alltrue([for x in v.cors.allowed_origins : length(x) > 0])))
       )
     ])
@@ -96,6 +112,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 13 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 11 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
