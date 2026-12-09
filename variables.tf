@@ -22,6 +22,11 @@ Optional:
     - storage (block):
         - file_system_name (required)
         - storage_account_id (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -46,6 +51,12 @@ EOT
     storage = optional(object({
       file_system_name   = string
       storage_account_id = string
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {

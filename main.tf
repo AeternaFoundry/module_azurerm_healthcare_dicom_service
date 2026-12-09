@@ -35,5 +35,15 @@ resource "azurerm_healthcare_dicom_service" "healthcare_dicom_services" {
       storage_account_id = storage.value.storage_account_id
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
